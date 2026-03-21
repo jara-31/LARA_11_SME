@@ -95,8 +95,8 @@ class ReportController extends Controller
             $sales = Sale::whereHas('user', function($query) use ($admin) {
                     $query->where('branch_id', $admin->branch_id);
                 })
-                ->whereMonth('created_at', $request->month)
-                ->whereYear('created_at', $request->year)
+                ->whereMonth('sale_date', $request->month)
+                ->whereYear('sale_date', $request->year)
                 ->get();
 
             foreach ($sales as $sale) {

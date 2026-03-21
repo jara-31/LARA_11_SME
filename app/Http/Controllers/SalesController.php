@@ -64,4 +64,31 @@ class SalesController extends Controller
 
         return redirect()->back()->with('success', 'Daily sales submitted successfully!');
     }
+
+    public function report(Request $request)
+{
+    $user = Auth::user();
+    $month = $request->input('month', now()->month);
+    $year  = $request->input('year',  now()->year);
+
+    $query = Sale::whereMonth('sale_date', $month)
+                 ->whereYear('sale_date', $year);
+
+    // ⭐ Filter by branch — each admin only sees their branch's employees
+    if ($user->role === 'admin' && $user->branch_id) {
+        $query->whereHas('user', function($q) use ($user) {
+            $q->where('branch_id', $user->branch_id);
+        });
+    }
+
+    $sales       = $query->orderBy('sale_date', 'desc')->get();
+    $totalSales  = $sales->sum('total_sales');
+    $totalCash   = $sales->sum('cash_sales');
+    $totalCard   = $sales->sum('card_sales');
+    $totalEWallet = $sales->sum('ewallet_sales');
+
+   return view('reports.sales', compact(
+    'sales', 'totalSales', 'totalCash', 'totalCard', 'totalEWallet'
+));
+}
 }

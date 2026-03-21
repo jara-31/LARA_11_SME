@@ -3,41 +3,56 @@
 @section('page_title', 'System Overview')
 
 @section('content')
-<div class="mb-8">
-    <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">Performance Overview</h1>
-    <p class="text-slate-500 font-medium">Real-time sales monitoring for today, {{ now()->format('d M Y') }}</p>
-</div>
 
 <div class="mb-8">
-    <div class="bg-white p-8 rounded-2xl shadow-sm border border-emerald-100 flex items-center justify-between relative overflow-hidden group">
-        <div class="absolute right-0 top-0 opacity-[0.03] pointer-events-none group-hover:scale-110 transition-transform duration-700">
-             <span class="text-[12rem]">💰</span>
-        </div>
-        
-        <div class="relative z-10">
-            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Today's Total Revenue</p>
-            <h3 class="text-5xl font-black text-emerald-600 tracking-tighter">
-                <span class="text-2xl font-bold mr-1">RM</span>{{ number_format($totalRevenue, 2) }}
+    <h1 class="text-2xl font-bold text-slate-800">Performance Overview</h1>
+    <p class="text-slate-400 text-sm mt-1">Real-time sales monitoring for today, {{ now()->format('d M Y') }}</p>
+</div>
+
+{{-- Today's Revenue Card --}}
+<div class="mb-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-6 flex items-center justify-between">
+        <div>
+            <p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Today's Total Revenue</p>
+            <h3 class="text-4xl font-bold" style="color: #059669;">
+                <span class="text-xl font-bold mr-1">RM</span>{{ number_format($totalRevenue, 2) }}
             </h3>
         </div>
-        <div class="hidden md:flex w-16 h-16 bg-emerald-50 rounded-2xl items-center justify-center text-3xl shadow-inner">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl" style="background-color: #d1fae5;">
             💰
         </div>
     </div>
 </div>
 
-<div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
-    <div class="flex items-center justify-between mb-8">
+{{-- Cash / Card / E-Wallet Summary --}}
+<div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="rounded-2xl border p-5" style="background-color: #d1fae5; border-color: #6ee7b7;">
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color: #065f46;">Total Cash</p>
+        <p class="text-2xl font-bold" style="color: #064e3b;">RM {{ number_format($totalCash ?? 0, 2) }}</p>
+    </div>
+    <div class="rounded-2xl border p-5" style="background-color: #ede9fe; border-color: #c4b5fd;">
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color: #4c1d95;">Total Card</p>
+        <p class="text-2xl font-bold" style="color: #3b0764;">RM {{ number_format($totalCard ?? 0, 2) }}</p>
+    </div>
+    <div class="rounded-2xl border p-5" style="background-color: #fef3c7; border-color: #fcd34d;">
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color: #78350f;">Total E-Wallet</p>
+        <p class="text-2xl font-bold" style="color: #451a03;">RM {{ number_format($totalEWallet ?? 0, 2) }}</p>
+    </div>
+</div>
+
+{{-- Sales Chart --}}
+<div class="bg-white rounded-2xl border border-slate-200 p-6">
+    <div class="flex items-center justify-between mb-6">
         <div>
-            <h3 class="font-bold text-slate-800 text-lg">Hourly Sales Performance</h3>
-            <p class="text-xs text-slate-400 font-medium">Sales volume tracked by the hour</p>
+            <h3 class="font-bold text-slate-800">Daily Sales Performance</h3>
+            <p class="text-xs text-slate-400 mt-1">Sales volume tracked by day</p>
         </div>
-        <div class="flex items-center space-x-2 px-3 py-1.5 bg-emerald-50 rounded-full border border-emerald-100">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-full border" style="background-color: #d1fae5; border-color: #6ee7b7;">
             <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color: #10b981;"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2" style="background-color: #10b981;"></span>
             </span>
-            <span class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">Live Monitoring</span>
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: #065f46;">Live Monitoring</span>
         </div>
     </div>
     <div class="h-80">
@@ -46,66 +61,63 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const ctx = document.getElementById('salesChart').getContext('2d');
-        
-        // Gradient for the bars to make it look premium
-        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-        gradient.addColorStop(0, '#10b981');
-        gradient.addColorStop(1, '#059669');
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('salesChart').getContext('2d');
 
-        const chartLabels = {!! json_encode(array_keys($chartData->toArray())) !!};
-        const chartValues = {!! json_encode(array_values($chartData->toArray())) !!};
+    const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+    gradient.addColorStop(0, '#10b981');
+    gradient.addColorStop(1, '#6ee7b7');
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: chartLabels.length ? chartLabels : ['No Sales Yet'],
-                datasets: [{
-                    label: 'Revenue (RM)',
-                    data: chartValues.length ? chartValues : [0],
-                    backgroundColor: gradient,
-                    borderRadius: 12,
-                    hoverBackgroundColor: '#047857',
-                    maxBarThickness: 60 
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        backgroundColor: '#1e293b',
-                        padding: 12,
-                        titleFont: { size: 14, weight: 'bold' },
-                        callbacks: {
-                            label: function(context) {
-                                return ' RM ' + context.parsed.y.toLocaleString();
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: { borderDash: [5, 5], color: '#f1f5f9', drawBorder: false },
-                        ticks: {
-                            font: { weight: 'bold' },
-                            color: '#94a3b8',
-                            callback: function(value) { return 'RM' + value; }
-                        }
-                    },
-                    x: {
-                        grid: { display: false },
-                        ticks: {
-                            font: { weight: 'bold' },
-                            color: '#94a3b8'
+    const chartLabels = {!! json_encode(array_keys($chartData->toArray())) !!};
+    const chartValues = {!! json_encode(array_values($chartData->toArray())) !!};
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: chartLabels.length ? chartLabels : ['No Sales Yet'],
+            datasets: [{
+                label: 'Revenue (RM)',
+                data: chartValues.length ? chartValues : [0],
+                backgroundColor: gradient,
+                borderRadius: 10,
+                hoverBackgroundColor: '#059669',
+                maxBarThickness: 60
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1a1a2e',
+                    padding: 12,
+                    titleFont: { size: 13, weight: 'bold' },
+                    callbacks: {
+                        label: function(context) {
+                            return ' RM ' + context.parsed.y.toLocaleString();
                         }
                     }
                 }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { borderDash: [5, 5], color: '#f1f5f9', drawBorder: false },
+                    ticks: {
+                        font: { weight: 'bold' },
+                        color: '#94a3b8',
+                        callback: function(value) { return 'RM' + value; }
+                    }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { font: { weight: 'bold' }, color: '#94a3b8' }
+                }
             }
-        });
+        }
     });
+});
 </script>
+
 @endsection
