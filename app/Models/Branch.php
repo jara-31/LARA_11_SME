@@ -11,7 +11,7 @@ class Branch extends Model
 
     protected $fillable = ['name', 'address'];
 
-    // This allows you to see all users belonging to a branch
+    
     public function users()
     {
         return $this->hasMany(User::class);

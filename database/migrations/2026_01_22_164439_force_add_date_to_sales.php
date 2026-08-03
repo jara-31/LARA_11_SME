@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // This ONLY adds the missing piece without touching existing data
+        
         if (Schema::hasTable('sales')) {
             Schema::table('sales', function (Blueprint $table) {
                 if (!Schema::hasColumn('sales', 'sale_date')) {

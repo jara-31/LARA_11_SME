@@ -12,7 +12,7 @@ return new class extends Migration
    public function up(): void
 {
     Schema::table('users', function (Blueprint $table) {
-        // We use decimal for money to stay accurate
+        
         $table->decimal('hourly_wage', 8, 2)->default(0.00)->after('password');
     });
 }

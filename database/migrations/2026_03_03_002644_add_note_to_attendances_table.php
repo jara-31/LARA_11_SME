@@ -12,7 +12,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('attendances', function (Blueprint $table) {
-            // This adds the missing 'note' column
+            
             $table->string('note')->nullable()->after('time_out');
         });
     }
@@ -23,7 +23,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('attendances', function (Blueprint $table) {
-            // This allows you to 'undo' the change if needed
+            
             $table->dropColumn('note');
         });
     }

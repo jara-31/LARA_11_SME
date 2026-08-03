@@ -1,3 +1,19 @@
+Demo Login f0r admin:
+Username: admin02
+Password: 12345678
+Branch Code: 2
+
+Demo Login f0r employee:
+Username: emp7003
+Password: 12345678
+Branch Code: 2
+
+This is a backoffice management system of SME for employee to recored attendance and sales record of the day. Admin can login and track all their employees activities and generate the wages for the part timers. This system is created mainly for SME's that are doing manual recording and for part timers to tarck their daily wages to prevent any miscalculation from both parties.
+
+
+
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

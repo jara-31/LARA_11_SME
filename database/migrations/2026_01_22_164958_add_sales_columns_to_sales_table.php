@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
 {
     Schema::table('sales', function (Blueprint $table) {
-        // Safely adds the columns the controller is looking for
+        
         if (!Schema::hasColumn('sales', 'cash_sales')) {
             $table->decimal('cash_sales', 10, 2)->after('sale_date')->default(0);
         }

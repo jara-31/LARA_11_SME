@@ -10,7 +10,7 @@ use Carbon\Carbon;
 class AttendanceController extends Controller
 {
     /**
-     * Handle Clock In (GREEN Button)
+     * Handle Clock In 
      */
     public function clockIn(Request $request)
     {
@@ -24,9 +24,9 @@ class AttendanceController extends Controller
         $today = $now->toDateString();
         $currentTime = $now->toTimeString();
 
-        // --- NEW AUTO-CLEANUP LOGIC START ---
         
-        // Find ANY attendance record in the system that hasn't clocked out yet
+        
+        
         $openSessions = Attendance::whereNull('time_out')->get();
 
       foreach ($openSessions as $session) {
@@ -35,14 +35,14 @@ class AttendanceController extends Controller
 
     if ($session->user_id !== $userId || $hoursElapsed >= 12) {
         $session->update([
-            // FIX: Use $now to record the actual time they were auto-clocked out
+            
             'time_out' => $now->toTimeString(), 
             'note'     => 'System Auto-Clock Out (Forgot to clock out)' 
         ]);
     }
 }
         
-        // --- NEW AUTO-CLEANUP LOGIC END ---
+       
 
         // 2. Prevent Forgery: Check if already clocked in today
         $attendance = Attendance::where('user_id', $userId)
@@ -64,7 +64,7 @@ class AttendanceController extends Controller
     }
 
     /**
-     * Handle Clock Out (PURPLE Button)
+     * Handle Clock Out 
      */
     public function clockOut(Request $request)
     {
@@ -81,7 +81,7 @@ class AttendanceController extends Controller
                                 ->first();
 
         if (!$attendance) {
-            return back()->with('error', 'Error: You must Clock In first or you already Clocked Out!');
+            return back()->with('error', 'Error: You must Clock In first before you Clocked Out!');
         }
 
         $attendance->update([

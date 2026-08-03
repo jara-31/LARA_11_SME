@@ -39,7 +39,7 @@
         </div>
         @endif
 
-        <form action="{{ route('sales.store') }}" method="POST">
+        <form action="{{ route('sales.store') }}" method="POST" id="sales-form">
             @csrf
 
             {{-- 3 Payment Method Cards --}}
@@ -59,7 +59,7 @@
                         <p class="text-xs font-bold uppercase tracking-widest mb-3"
                             style="color: #64748b;">Enter Amount (RM)</p>
                         <input type="number" step="0.01" name="cash" id="cash"
-                            required placeholder="0.00"
+                            min="0" required placeholder="0.00"
                             class="w-full rounded-xl px-4 py-3 font-bold text-center focus:outline-none focus:ring-2 transition"
                             style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a; font-size: 24px;">
                     </div>
@@ -79,7 +79,7 @@
                         <p class="text-xs font-bold uppercase tracking-widest mb-3"
                             style="color: #64748b;">Enter Amount (RM)</p>
                         <input type="number" step="0.01" name="card" id="card"
-                            required placeholder="0.00"
+                            min="0" required placeholder="0.00"
                             class="w-full rounded-xl px-4 py-3 font-bold text-center focus:outline-none focus:ring-2 transition"
                             style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a; font-size: 24px;">
                     </div>
@@ -99,7 +99,7 @@
                         <p class="text-xs font-bold uppercase tracking-widest mb-3"
                             style="color: #64748b;">Enter Amount (RM)</p>
                         <input type="number" step="0.01" name="ewallet" id="ewallet"
-                            required placeholder="0.00"
+                            min="0" required placeholder="0.00"
                             class="w-full rounded-xl px-4 py-3 font-bold text-center focus:outline-none focus:ring-2 transition"
                             style="background-color: #f8fafc; border: 1px solid #e2e8f0; color: #0f172a; font-size: 24px;">
                     </div>
@@ -130,7 +130,7 @@
     @endif
 </div>
 
-{{-- Live total calculator --}}
+{{-- Live total calculator + validation --}}
 <script>
     const cash    = document.getElementById('cash');
     const card    = document.getElementById('card');
@@ -148,6 +148,24 @@
     if (cash)    cash.addEventListener('input', updateTotal);
     if (card)    card.addEventListener('input', updateTotal);
     if (ewallet) ewallet.addEventListener('input', updateTotal);
+
+    document.getElementById('sales-form').addEventListener('submit', function(e) {
+        const cashVal    = parseFloat(cash.value) || 0;
+        const cardVal    = parseFloat(card.value) || 0;
+        const ewalletVal = parseFloat(ewallet.value) || 0;
+
+        if (cashVal < 0 || cardVal < 0 || ewalletVal < 0) {
+            e.preventDefault();
+            alert('All payment amounts must be 0 or greater. Negative values are not allowed!');
+            return false;
+        }
+
+        if (cashVal === 0 && cardVal === 0 && ewalletVal === 0) {
+            e.preventDefault();
+            alert('Please enter at least one payment amount before submitting!');
+            return false;
+        }
+    });
 </script>
 
 @endsection

@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
 {
     Schema::table('sales', function (Blueprint $table) {
-        // This safely adds the missing date column
+        
         if (!Schema::hasColumn('sales', 'sale_date')) {
             $table->date('sale_date')->after('user_id')->nullable();
         }

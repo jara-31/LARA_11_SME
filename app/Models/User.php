@@ -20,7 +20,7 @@ class User extends Authenticatable
         'password',
         'hourly_wage',
         'role',
-        'branch_id', // ADD THIS LINE
+        'branch_id', 
     ];
 
     protected $hidden = [
@@ -42,7 +42,7 @@ class User extends Authenticatable
     }
 
     public function branch() {
-        // This line was causing the error because the Branch class was missing
+        
         return $this->belongsTo(Branch::class);
     }
 

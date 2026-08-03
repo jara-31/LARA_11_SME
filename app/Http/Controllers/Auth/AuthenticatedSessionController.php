@@ -27,11 +27,11 @@ class AuthenticatedSessionController extends Controller
         $credentials = $request->validate([
             'username' => ['required', 'string'],
             'password' => ['required', 'string'],
-            'branch'   => ['required', 'string'], // Added validation for branch
+            'branch'   => ['required', 'string'],
         ]);
 
         // 2. Attempt to login using only username and password
-        // We extract only username/password for the actual Auth attempt
+        
         $auth_data = $request->only('username', 'password');
 
         if (Auth::attempt($auth_data, $request->boolean('remember'))) {

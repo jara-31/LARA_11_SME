@@ -19,7 +19,7 @@ class Sale extends Model
 
 public function user()
 {
-    // This connects the 'user_id' in the sales table to the 'users' table
+    
     return $this->belongsTo(User::class);
 }
 }

@@ -91,7 +91,7 @@ class ReportController extends Controller
         $totalSales = $totalCash = $totalCard = $totalEWallet = 0;
 
         if ($request->filled(['month', 'year'])) {
-            // Only get sales from users in the admin's branch
+           
             $sales = Sale::whereHas('user', function($query) use ($admin) {
                     $query->where('branch_id', $admin->branch_id);
                 })

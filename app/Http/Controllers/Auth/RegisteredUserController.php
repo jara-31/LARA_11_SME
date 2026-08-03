@@ -31,7 +31,7 @@ class RegisteredUserController extends Controller
 {
     $request->validate([
         'name' => ['required', 'string', 'max:255'],
-        'username' => ['required', 'string', 'max:255', 'unique:users'], // Added username
+        'username' => ['required', 'string', 'max:255', 'unique:users'], 
         'password' => ['required', 'confirmed', Rules\Password::defaults()],
         'hourly_wage' => ['required', 'numeric', 'min:0'], // Added wage
     ]);
@@ -46,7 +46,7 @@ class RegisteredUserController extends Controller
 
     event(new Registered($user));
 
-    // IMPORTANT: DO NOT Auth::login($user) here.
+    
     
     return redirect()->route('admin.users.index')->with('success', 'Employee created!');
 }

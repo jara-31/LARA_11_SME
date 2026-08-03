@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('product_name');
             $table->decimal('amount', 8, 2);
-            $table->date('sale_date')->nullable(); // Adding your date here!
+            $table->date('sale_date')->nullable(); 
             $table->timestamps();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
         });

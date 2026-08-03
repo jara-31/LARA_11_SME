@@ -15,7 +15,7 @@ class UserController extends Controller
             abort(403);
         }
 
-        // Only fetch users from the same branch as the logged-in admin
+        
         $users = User::with('branch')
                      ->where('branch_id', auth()->user()->branch_id)
                      ->get();
@@ -35,7 +35,7 @@ class UserController extends Controller
             abort(403);
         }
 
-        // No branch_id needed from form — auto assign admin's branch
+        
         $request->validate([
             'name'        => 'required|string|max:255',
             'username'    => 'required|string|unique:users',
@@ -62,7 +62,7 @@ class UserController extends Controller
             abort(403);
         }
 
-        // Security check — admin can only update employees in their own branch
+        
         if ($user->branch_id !== auth()->user()->branch_id) {
             abort(403, 'You cannot edit employees from another branch.');
         }
@@ -90,7 +90,7 @@ class UserController extends Controller
             abort(403);
         }
 
-        // Security check — admin can only remove employees in their own branch
+        
         if ($user->branch_id !== auth()->user()->branch_id) {
             abort(403, 'You cannot remove employees from another branch.');
         }

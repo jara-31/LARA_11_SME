@@ -17,7 +17,7 @@ class DashboardController extends Controller
     // 1. ADMIN LOGIC: Show Daily Sales History
     if ($user->role === 'admin') {
         
-        // ↓ REPLACE your old $salesHistory with this ↓
+        
         $salesHistory = Sale::whereHas('user', function($q) use ($user) {
                             $q->where('branch_id', $user->branch_id);
                         })
@@ -25,14 +25,14 @@ class DashboardController extends Controller
                         ->where('sale_date', '>=', Carbon::now()->subDays(30))
                         ->get();
 
-        // ↓ REPLACE your old $totalRevenue with this ↓
+        
         $totalRevenue = Sale::whereHas('user', function($q) use ($user) {
                             $q->where('branch_id', $user->branch_id);
                         })
                         ->whereDate('sale_date', Carbon::today())
                         ->sum('total_sales');
 
-        // ↓ REPLACE your old $chartData with this ↓
+        
         $chartData = $salesHistory->mapWithKeys(function($sale) {
             return [Carbon::parse($sale->sale_date)->format('d M') => $sale->total_sales];
         });
@@ -40,7 +40,7 @@ class DashboardController extends Controller
         return view('admin.overview', compact('totalRevenue', 'chartData'));
     }
 
-    // 2. EMPLOYEE LOGIC — leave this part UNCHANGED
+    // 2. EMPLOYEE LOGIC 
     $attendances = Attendance::where('user_id', $user->id)
                     ->orderBy('date', 'desc')
                     ->get();
