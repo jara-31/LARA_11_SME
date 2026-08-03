@@ -51,4 +51,19 @@ Route::get('/overview', [App\Http\Controllers\DashboardController::class, 'index
 Route::get('/users', [App\Http\Controllers\UserController::class, 'index'])->name('users.index');
 });
 
+Route::get('/setup-demo-user', function () {
+    if (\App\Models\User::where('username', 'admin02')->exists()) {
+        return 'Demo user already exists.';
+    }
+
+    \App\Models\User::create([
+        'name' => 'Demo Admin',
+        'username' => 'admin02',
+        'password' => bcrypt('12345678'),
+        'role' => 'admin',
+        'branch_id' => 2,
+    ]);
+
+    return 'Demo user created successfully!';
+});
 require __DIR__.'/auth.php';
