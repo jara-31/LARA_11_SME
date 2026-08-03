@@ -50,21 +50,35 @@ Route::get('/overview', [App\Http\Controllers\DashboardController::class, 'index
 // USER MANAGEMENT points to UserController
 Route::get('/users', [App\Http\Controllers\UserController::class, 'index'])->name('users.index');
 });
+
+
 Route::get('/setup-demo-user', function () {
     try {
-        if (\App\Models\User::where('username', 'admin02')->exists()) {
-            return 'Demo user already exists.';
+        $created = [];
+
+        if (!\App\Models\User::where('username', 'admin02')->exists()) {
+            \App\Models\User::create([
+                'name' => 'Demo Admin',
+                'username' => 'admin02',
+                'password' => bcrypt('12345678'),
+                'role' => 'admin',
+                'branch_id' => null,
+            ]);
+            $created[] = 'admin02';
         }
 
-        \App\Models\User::create([
-            'name' => 'Demo Admin',
-            'username' => 'admin02',
-            'password' => bcrypt('12345678'),
-            'role' => 'admin',
-            'branch_id' => null,
-        ]);
+        if (!\App\Models\User::where('username', 'emp7003')->exists()) {
+            \App\Models\User::create([
+                'name' => 'Demo Employee',
+                'username' => 'emp7003',
+                'password' => bcrypt('12345678'),
+                'role' => 'employee',
+                'branch_id' => null,
+            ]);
+            $created[] = 'emp7003';
+        }
 
-        return 'Demo user created successfully!';
+        return empty($created) ? 'Both users already exist.' : 'Created: ' . implode(', ', $created);
     } catch (\Exception $e) {
         return 'ERROR: ' . $e->getMessage();
     }
