@@ -50,7 +50,6 @@ Route::get('/overview', [App\Http\Controllers\DashboardController::class, 'index
 // USER MANAGEMENT points to UserController
 Route::get('/users', [App\Http\Controllers\UserController::class, 'index'])->name('users.index');
 });
-
 Route::get('/setup-demo-user', function () {
     try {
         if (\App\Models\User::where('username', 'admin02')->exists()) {
@@ -62,7 +61,7 @@ Route::get('/setup-demo-user', function () {
             'username' => 'admin02',
             'password' => bcrypt('12345678'),
             'role' => 'admin',
-            'branch_id' => 2,
+            'branch_id' => null,
         ]);
 
         return 'Demo user created successfully!';
