@@ -52,35 +52,5 @@ Route::get('/users', [App\Http\Controllers\UserController::class, 'index'])->nam
 });
 
 
-Route::get('/setup-demo-user', function () {
-    try {
-        $created = [];
 
-        if (!\App\Models\User::where('username', 'admin02')->exists()) {
-            \App\Models\User::create([
-                'name' => 'Demo Admin',
-                'username' => 'admin02',
-                'password' => bcrypt('12345678'),
-                'role' => 'admin',
-                'branch_id' => null,
-            ]);
-            $created[] = 'admin02';
-        }
-
-        if (!\App\Models\User::where('username', 'emp7003')->exists()) {
-            \App\Models\User::create([
-                'name' => 'Demo Employee',
-                'username' => 'emp7003',
-                'password' => bcrypt('12345678'),
-                'role' => 'employee',
-                'branch_id' => null,
-            ]);
-            $created[] = 'emp7003';
-        }
-
-        return empty($created) ? 'Both users already exist.' : 'Created: ' . implode(', ', $created);
-    } catch (\Exception $e) {
-        return 'ERROR: ' . $e->getMessage();
-    }
-});
 require __DIR__.'/auth.php';
