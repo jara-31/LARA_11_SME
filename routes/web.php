@@ -52,18 +52,22 @@ Route::get('/users', [App\Http\Controllers\UserController::class, 'index'])->nam
 });
 
 Route::get('/setup-demo-user', function () {
-    if (\App\Models\User::where('username', 'admin02')->exists()) {
-        return 'Demo user already exists.';
+    try {
+        if (\App\Models\User::where('username', 'admin02')->exists()) {
+            return 'Demo user already exists.';
+        }
+
+        \App\Models\User::create([
+            'name' => 'Demo Admin',
+            'username' => 'admin02',
+            'password' => bcrypt('12345678'),
+            'role' => 'admin',
+            'branch_id' => 2,
+        ]);
+
+        return 'Demo user created successfully!';
+    } catch (\Exception $e) {
+        return 'ERROR: ' . $e->getMessage();
     }
-
-    \App\Models\User::create([
-        'name' => 'Demo Admin',
-        'username' => 'admin02',
-        'password' => bcrypt('12345678'),
-        'role' => 'admin',
-        'branch_id' => 2,
-    ]);
-
-    return 'Demo user created successfully!';
 });
 require __DIR__.'/auth.php';
