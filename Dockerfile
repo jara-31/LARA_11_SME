@@ -15,7 +15,9 @@ RUN npm install && npm run build
 
 RUN cp .env.example .env || true
 
-RUN chmod -R 775 storage bootstrap/cache
+RUN mkdir -p storage/framework/views storage/framework/cache storage/framework/sessions storage/logs bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache \
+    && chown -R www-data:www-data storage bootstrap/cache
 
 COPY docker/nginx.conf /etc/nginx/sites-available/default
 
